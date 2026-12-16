@@ -2,8 +2,6 @@
 <link rel="stylesheet" href="jemdoc.css" type="text/css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-<!-- Prism.js for syntax highlighting -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet">
 <title>Jiaxin Jiang's Homepage @ Zhejiang University</title>
 
 <style>
@@ -129,6 +127,63 @@
         font-size: 0.9em;
     }
 
+    .bibtex-button {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: #224b8d;
+        font: inherit;
+        cursor: pointer;
+    }
+
+    .bibtex-button:hover { text-decoration: underline; }
+
+    #bibtexModal {
+        box-sizing: border-box;
+        width: min(42rem, 94vw);
+        max-height: 90vh;
+        padding: 20px;
+        border: 1px solid #888;
+        border-radius: 8px;
+        text-align: center;
+        color: inherit;
+    }
+
+    #bibtexModal::backdrop { background: rgba(0,0,0,0.5); }
+    #bibtexModal h3 { margin: 0; }
+    #bibtexModal .close { background: none; border: 0; color: #666; }
+    #bibtexModal code { font: inherit; }
+
+    #bibtexModal pre {
+        margin: 1em 0;
+        padding: 1em;
+        background: #f6f6f6;
+        text-align: left;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        user-select: all;
+    }
+
+    #copyBibtexBtn {
+        font-size: inherit;
+        padding: 0.4em 1em;
+        cursor: pointer;
+    }
+
+    @media (pointer: coarse) and (orientation: portrait) {
+        #bibtexModal {
+            width: 94vw;
+            padding: 3vw;
+            font-size: clamp(16px, 3.5vw, 32px);
+        }
+        #bibtexModal .close { font-size: 1.6em; }
+    }
+
+    @media print {
+        .bibtex-button { display: none; }
+    }
+
 </style>
 
 <body>
@@ -162,7 +217,7 @@
 
 <h2>Biography</h2>
 <p>
-    Jiaxin Jiang is a ZJU 100-talent Program Professor [百人计划研究员，博导] with the College of Computer Science and Technology at Zhejiang University. Before that, he was a senior research fellow working with <a href="https://www.comp.nus.edu.sg/~hebs/index.html">Prof. Bingsheng He</a> in School of Computing, <a href="https://www.nus.edu.sg/">National University of Singapore</a>. He received his Ph.D. degree in Computer Science and Technology at <a href="https://www.comp.hkbu.edu.hk/v1/">Hong Kong Baptist University University</a>, supervised by <a href="https://www.comp.hkbu.edu.hk/~bchoi/">Prof. Byron Choi</a> and <a href="https://www.comp.hkbu.edu.hk/~xujl/">Prof. Jianliang Xu</a> in 2020 and B.E. degree in Computer Science from <a href="http://www.tsxt.sdu.edu.cn/">Taishan College</a>, <a href="https://www.sdu.edu.cn/">Shandong University</a> in 2015 (Taishan College operates a <a href="https://baike.baidu.com/item/%E5%9F%BA%E7%A1%80%E5%AD%A6%E7%A7%91%E6%8B%94%E5%B0%96%E5%AD%A6%E7%94%9F%E5%9F%B9%E5%85%BB%E8%AF%95%E9%AA%8C%E8%AE%A1%E5%88%92?fr=aladdin">'pilot class'</a> under the guidance of the MOE, selecting 15 students from an annual pool of 10,000 freshmen). He worked closely with <a href="https://homepages.inf.ed.ac.uk/wenfei/">Prof. Wenfei Fan</a> and <a href="https://jingbo.me/">Dr. Jingbo Xu</a> from 2015 to 2017.
+    Jiaxin Jiang is a ZJU 100-talent Program Professor [百人计划研究员，博导] with the College of Computer Science and Technology at Zhejiang University. Before that, he was a senior research fellow working with <a href="https://www.comp.nus.edu.sg/~hebs/index.html">Prof. Bingsheng He</a> in School of Computing, <a href="https://www.nus.edu.sg/">National University of Singapore</a>. He received his Ph.D. degree in Computer Science and Technology at <a href="https://www.comp.hkbu.edu.hk/v1/">Hong Kong Baptist University</a>, supervised by <a href="https://www.comp.hkbu.edu.hk/~bchoi/">Prof. Byron Choi</a> and <a href="https://www.comp.hkbu.edu.hk/~xujl/">Prof. Jianliang Xu</a> in 2020 and B.E. degree in Computer Science from <a href="http://www.tsxt.sdu.edu.cn/">Taishan College</a>, <a href="https://www.sdu.edu.cn/">Shandong University</a> in 2015 (Taishan College operates a <a href="https://baike.baidu.com/item/%E5%9F%BA%E7%A1%80%E5%AD%A6%E7%A7%91%E6%8B%94%E5%B0%96%E5%AD%A6%E7%94%9F%E5%9F%B9%E5%85%BB%E8%AF%95%E9%AA%8C%E8%AE%A1%E5%88%92?fr=aladdin">'pilot class'</a> under the guidance of the MOE, selecting 15 students from an annual pool of 10,000 freshmen). He worked closely with <a href="https://homepages.inf.ed.ac.uk/wenfei/">Prof. Wenfei Fan</a> and <a href="https://jingbo.me/">Dr. Jingbo Xu</a> from 2015 to 2017.
 </p>
 <p>
     <b>His research is grounded in high-performance graph computing, targeting emerging graph data management problems in dynamic graphs, real-time risk control, and the LLM/Agent era. He designs practical algorithms and systems that can be deployed in real-world scenarios.</b> <b style="color: #b71c1c;">He is looking for highly self-motivated undergraduate, master's, and Ph.D. students who are eager to explore new ideas, systems, and technologies.</b>
@@ -186,76 +241,199 @@
 <ul class="publication-list">
     
     <li>
-        <b>Jiaxin Jiang</b>, Jingjie Zhan, Lyu Xu, Byron Choi, Qiange Wang, Ning Liu, Bingsheng He, and Jianliang Xu. </br>
+        <b>Jiaxin Jiang<sup>#</sup></b>, Jingjie Zhan, Lyu Xu, Byron Choi, Qiange Wang, Ning Liu, Bingsheng He, and Jianliang Xu. </br>
 
-        <span class="pub-title-line"><a href="#">PPG: A Public-Private Graph Evaluation Framework for Efficient Querying and Analysis. </a><span class="pub-new"><i class="fas fa-star"></i> New</span></span> </br>
+        <span class="pub-title-line"><a href="https://doi.org/10.1007/s00778-026-00991-7">PPG: A Public-Private Graph Evaluation Framework for Efficient Querying and Analysis. </a><span class="pub-new"><i class="fas fa-star"></i> New</span></span> </br>
 
-        <i> The International Journal on Very Large Data Bases (VLDBJ 2026) </i>
+        <i> The International Journal on Very Large Data Bases (VLDBJ 2027) </i>
+        <template class="bibtex">
+@article{jiang2027ppg,
+  author = {Jiaxin Jiang and Jingjie Zhan and Lyu Xu and Byron Choi and Qiange Wang and Ning Liu and Bingsheng He and Jianliang Xu},
+  title = {{PPG: a public-private graph evaluation framework for efficient querying and analysis}},
+  journal = {The VLDB Journal},
+  year = {2027},
+  volume = {36},
+  number = {1},
+  articleno = {2},
+  doi = {10.1007/s00778-026-00991-7}
+}
+        </template>
     </li>
 
     <li> 
         Bingqiao Luo, Yuhang Chen, Yuheng Cong, Ziyu He, <b>Jiaxin Jiang<sup>#</sup></b>, Shixuan Sun, Bingsheng He, and Wee Howe Ang. </br>
         
-        <span class="pub-title-line"><a href="#">ORDER: Optimal Routing with Path Indexing in Exchange Graph. </a><span class="pub-new"><i class="fas fa-star"></i> New</span></span> </br>
+        <span class="pub-title-line"><a href="https://doi.org/10.1145/3802097">ORDER: Optimal Routing with Path Indexing in Exchange Graph. </a><span class="pub-new"><i class="fas fa-star"></i> New</span></span> </br>
         
         <i> ACM SIGMOD/PODS International Conference on Management of Data. (SIGMOD 2026) </i>
+        <template class="bibtex">
+@article{luo2026order,
+  author = {Bingqiao Luo and Yuhang Chen and Yuheng Cong and Ziyu He and Jiaxin Jiang and Shixuan Sun and Bingsheng He and Wee Howe Ang},
+  title = {{ORDER: Optimal Routing with Path Indexing in Exchange Graph [Data-Intensive \&amp; Data Science Application]}},
+  journal = {Proceedings of the ACM on Management of Data},
+  year = {2026},
+  volume = {4},
+  number = {3},
+  pages = {220:1--220:27},
+  doi = {10.1145/3802097}
+}
+        </template>
     </li>
 
     <li> 
         Bingqiao Luo, Yuhang Chen, <b>Jiaxin Jiang<sup>#</sup></b>, Yuheng Cong, Ziyu He, Shixuan Sun, Bingsheng He, and Wee Howe Ang. </br>
         
-        <span class="pub-title-line"><a href="#">TRADER: Real-Time Arbitrage Detection via Negative Cycles on Dynamic Graphs. </a><span class="pub-new"><i class="fas fa-star"></i> New</span></span> </br>
+        <span class="pub-title-line"><a href="https://doi.org/10.1109/ICDE65706.2026.00141">TRADER: Real-Time Arbitrage Detection via Negative Cycles on Dynamic Graphs. </a><span class="pub-new"><i class="fas fa-star"></i> New</span></span> </br>
         
         <i> IEEE International Conference on Data Engineering. (ICDE 2026) </i>
+        <template class="bibtex">
+@inproceedings{luo2026trader,
+  author = {Bingqiao Luo and Yuhang Chen and Jiaxin Jiang and Yuheng Cong and Ziyu He and Shixuan Sun and Bingsheng He and Wee Howe Ang},
+  title = {{TRADER: Real-time Arbitrage Detection via Negative Cycles on Dynamic Graphs}},
+  booktitle = {2026 IEEE 42nd International Conference on Data Engineering (ICDE)},
+  year = {2026},
+  pages = {1858--1871},
+  doi = {10.1109/ICDE65706.2026.00141}
+}
+        </template>
     </li>
 
     <li> 
         <b>Jiaxin Jiang</b>, Yunxiang Zhao, Lyu Xu, Byron Choi, Bingsheng He, Shixuan Sun, and Jia Chen. </br>
         
-        <span class="pub-title-line"><a href="#">Efficient Densest Flow Queries in Transaction Flow Networks. </a><span class="pub-new"><i class="fas fa-star"></i> New</span></span> </br>
+        <span class="pub-title-line"><a href="https://doi.org/10.1109/TKDE.2026.3669778">Efficient Densest Flow Queries in Transaction Flow Networks. </a><span class="pub-new"><i class="fas fa-star"></i> New</span></span> </br>
         
         <i> Transactions on Knowledge and Data Engineering (TKDE 2026) </i>
+        <template class="bibtex">
+@article{jiang2026densest,
+  author = {Jiaxin Jiang and Yunxiang Zhao and Lyu Xu and Byron Choi and Bingsheng He and Shixuan Sun and Jia Chen},
+  title = {{Efficient Densest Flow Queries in Transaction Flow Networks}},
+  journal = {IEEE Transactions on Knowledge and Data Engineering},
+  year = {2026},
+  volume = {38},
+  number = {7},
+  pages = {4254--4269},
+  doi = {10.1109/TKDE.2026.3669778}
+}
+        </template>
     </li>
 
     <li> 
         Yunxiang Zhao, Lyu Xu, <b>Jiaxin Jiang</b>, Byron Choi, Jianliang Xu, and Bingsheng He. </br>
         
-        <span class="pub-title-line"><a href="#">ABFlow: Alert Bursting Flow Query in Streaming Temporal Flow Networks. </a><span class="pub-new"><i class="fas fa-star"></i> New</span></span> </br>
+        <span class="pub-title-line"><a href="https://doi.org/10.1145/3786619">ABFlow: Alert Bursting Flow Query in Streaming Temporal Flow Networks. </a><span class="pub-new"><i class="fas fa-star"></i> New</span></span> </br>
         
         <i> ACM SIGMOD/PODS International Conference on Management of Data. (SIGMOD 2026) </i>
+        <template class="bibtex">
+@article{zhao2026abflow,
+  author = {Yunxiang Zhao and Lyu Xu and Jiaxin Jiang and Byron Choi and Jianliang Xu and Bingsheng He},
+  title = {{ABFlow: Alert Bursting Flow Query in Streaming Temporal Flow Networks}},
+  journal = {Proceedings of the ACM on Management of Data},
+  year = {2026},
+  volume = {4},
+  number = {1},
+  pages = {5:1--5:26},
+  doi = {10.1145/3786619}
+}
+        </template>
     </li>
 
     <li> 
         Lyu Xu, Haibo Hu, Yifeng Zheng, <b>Jiaxin Jiang</b>, Qingqing Ye, Byron Choi, and Jianliang Xu. </br>
         
-        <span class="pub-title-line"><a href="#">PMatch: A Secure Framework for Querying Private Localized Graph Patterns. </a><span class="pub-new"><i class="fas fa-star"></i> New</span></span> </br>
+        <span class="pub-title-line"><a href="https://doi.org/10.1109/TKDE.2026.3718737">PMatch: A Secure Framework for Querying Private Localized Graph Patterns. </a><span class="pub-new"><i class="fas fa-star"></i> New</span></span> </br>
         
         <i> Transactions on Knowledge and Data Engineering (TKDE 2026) </i>
+        <template class="bibtex">
+@article{xu2026pmatch,
+  author = {Lyu Xu and Haibo Hu and Yifeng Zheng and Jiaxin Jiang and Qingqing Ye and Byron Choi and Jianliang Xu},
+  title = {{PMatch: A Secure Framework for Querying Private Localized Graph Patterns}},
+  journal = {IEEE Transactions on Knowledge and Data Engineering},
+  year = {2026},
+  volume = {38},
+  number = {10},
+  pages = {6926--6941},
+  doi = {10.1109/TKDE.2026.3718737}
+}
+        </template>
     </li>
 
 
     <li>
         Yuan Li, Jun Hu, <b>Jiaxin Jiang</b>, Bryan Hooi, and Bingsheng He. </br>
 
-        <span class="pub-title-line"><a href="#">Robust Multimodal Recommendation via Graph Retrieval-Enhanced Modality Completion. </a><span class="pub-new"><i class="fas fa-star"></i> New</span></span> </br>
+        <span class="pub-title-line"><a href="https://doi.org/10.1145/3805712.3809607">Robust Multimodal Recommendation via Graph Retrieval-Enhanced Modality Completion. </a><span class="pub-new"><i class="fas fa-star"></i> New</span></span> </br>
 
         <i> ACM SIGIR Conference on Research and Development in Information Retrieval. (SIGIR 2026) </i>
+        <template class="bibtex">
+@inproceedings{li2026multimodal,
+  author = {Yuan Li and Jun Hu and Jiaxin Jiang and Bryan Hooi and Bingsheng He},
+  title = {{Robust Multimodal Recommendation via Graph Retrieval-Enhanced Modality Completion}},
+  booktitle = {Proceedings of the 49th International ACM SIGIR Conference on Research and Development in Information Retrieval},
+  year = {2026},
+  pages = {946--957},
+  doi = {10.1145/3805712.3809607}
+}
+        </template>
+    </li>
+
+    <li>
+        Yuhang Chen, Shixuan Sun, <b>Jiaxin Jiang<sup>#</sup></b>, Bingsheng He, and Yuchen Li. </br>
+
+        <a href="https://doi.org/10.1109/TKDE.2025.3624574">BLITZ: A Flexible and Efficient Graph Mining System</a> </br>
+
+        <i>Transactions on Knowledge and Data Engineering (TKDE 2026)</i>
+        <template class="bibtex">
+@article{chen2026blitz,
+  author = {Yuhang Chen and Shixuan Sun and Jiaxin Jiang and Bingsheng He and Yuchen Li},
+  title = {{BLITZ: A Flexible and Efficient Graph Mining System}},
+  journal = {IEEE Transactions on Knowledge and Data Engineering},
+  year = {2026},
+  volume = {38},
+  number = {1},
+  pages = {96--109},
+  doi = {10.1109/TKDE.2025.3624574}
+}
+        </template>
     </li>
 
     <li>
         <b>Jiaxin Jiang</b>, Siyuan Yao, Yuchen Li, Qiange Wang, Bingsheng He and Min Chen. </br>
 
-        <a href="#">Dupin: A Parallel Framework for Densest Subgraph Discovery in Fraud Detection on Massive Graphs. </a> </br>
+        <a href="https://doi.org/10.1145/3725287">Dupin: A Parallel Framework for Densest Subgraph Discovery in Fraud Detection on Massive Graphs. </a> </br>
 
         <i> ACM SIGMOD/PODS International Conference on Management of Data. (SIGMOD 2025) </i>
+        <template class="bibtex">
+@article{jiang2025dupin,
+  author = {Jiaxin Jiang and Siyuan Yao and Yuchen Li and Qiange Wang and Bingsheng He and Min Chen},
+  title = {{Dupin: A Parallel Framework for Densest Subgraph Discovery in Fraud Detection on Massive Graphs}},
+  journal = {Proceedings of the ACM on Management of Data},
+  year = {2025},
+  volume = {3},
+  number = {3},
+  pages = {150:1--150:26},
+  doi = {10.1145/3725287}
+}
+        </template>
     </li>
-
     <li> 
         <b>Jiaxin Jiang</b>, Siyuan Yao, Yuhang Chen, Bingsheng He, Yudong Niu, Yuchen Li, Shixuan Sun, and Yongchao Liu. </br>
         
-        <a href="#">Community Detection in Heterogeneous Information Networks Without Materialization. </a> </br>
+        <a href="https://doi.org/10.1145/3725276">Community Detection in Heterogeneous Information Networks Without Materialization. </a> </br>
         
         <i> ACM SIGMOD/PODS International Conference on Management of Data. (SIGMOD 2025) </i>
+        <template class="bibtex">
+@article{jiang2025community,
+  author = {Jiaxin Jiang and Siyuan Yao and Yuhang Chen and Bingsheng He and Yudong Niu and Yuchen Li and Shixuan Sun and Yongchao Liu},
+  title = {{Community Detection in Heterogeneous Information Networks Without Materialization}},
+  journal = {Proceedings of the ACM on Management of Data},
+  year = {2025},
+  volume = {3},
+  number = {3},
+  pages = {139:1--139:27},
+  doi = {10.1145/3725276}
+}
+        </template>
     </li>
     <li> 
         Lyu Xu, <b>Jiaxin Jiang<sup>#</sup></b>, Byron Choi, Jianliang Xu, and Bingsheng He. </br>
@@ -263,6 +441,18 @@
         <a href="https://dl.acm.org/doi/10.1145/3709737">Bursting Flow Query on Large Temporal Flow Networks. </a> </br>
         
         <i> ACM SIGMOD/PODS International Conference on Management of Data. (SIGMOD 2025) </i>
+        <template class="bibtex">
+@article{xu2025bursting,
+  author = {Lyu Xu and Jiaxin Jiang and Byron Choi and Jianliang Xu and Bingsheng He},
+  title = {{Bursting Flow Query on Large Temporal Flow Networks}},
+  journal = {Proceedings of the ACM on Management of Data},
+  year = {2025},
+  volume = {3},
+  number = {1},
+  pages = {18:1--18:26},
+  doi = {10.1145/3709737}
+}
+        </template>
     </li>
     <li> 
         Jixian Su, Chiyu Hao, Shixuan Sun, Hao Zhang, Sen Gao, <b>Jiaxin Jiang</b>, Yao Chen, Chenyi Zhang, Bingsheng He, and Minyi Guo</br>
@@ -270,42 +460,91 @@
         <a href="https://dl.acm.org/doi/10.1145/3709720">Revisiting the Design of In-Memory Dynamic Graph Storage. </a> </br>
         
         <i> ACM SIGMOD/PODS International Conference on Management of Data. (SIGMOD 2025) </i>
+        <template class="bibtex">
+@article{su2025storage,
+  author = {Jixian Su and Chiyu Hao and Shixuan Sun and Hao Zhang and Sen Gao and Jiaxin Jiang and Yao Chen and Chenyi Zhang and Bingsheng He and Minyi Guo},
+  title = {{Revisiting the Design of In-Memory Dynamic Graph Storage}},
+  journal = {Proceedings of the ACM on Management of Data},
+  year = {2025},
+  volume = {3},
+  number = {1},
+  pages = {70:1--70:27},
+  doi = {10.1145/3709720}
+}
+        </template>
     </li>
+
     <li> 
         Bingqiao Luo, <b>Jiaxin Jiang<sup>#</sup></b>, Yuhang Chen, Junyi Hou, Cheng Jun Tey, Ziyang Qiu, Bingsheng He, Spencer Xiao, Dominic Ong, and Wee Howe Ang. </br>
         
-        <a href="#">RICH: Real-time Identification of negative Cycles for High-efficiency Arbitrage </a> </br>
+        <a href="https://www.vldb.org/pvldb/vol18/p4081-luo.pdf">RICH: Real-time Identification of negative Cycles for High-efficiency Arbitrage </a> </br>
         
         <i> International Conference on Very Large Data Bases (VLDB 2025) </i>
+        <template class="bibtex">
+@article{luo2025rich,
+  author = {Bingqiao Luo and Jiaxin Jiang and Yuhang Chen and Junyi Hou and Cheng Jun Tey and Ziyang Qiu and Bingsheng He and Spencer Xiao and Dominic Ong and Wee Howe Ang},
+  title = {{RICH: Real-time Identification of negative Cycles for High-efficiency Arbitrage}},
+  journal = {Proceedings of the VLDB Endowment},
+  year = {2025},
+  volume = {18},
+  number = {11},
+  pages = {4081--4089},
+  doi = {10.14778/3749646.3749678}
+}
+        </template>
     </li>
-    
     <li> 
         Qiange Wang, Yongze Yan, Hongshi Tan, Cheng Chen, Cheng Zhao, Jiaming Tian, <b>Jiaxin Jiang</b>, Xiaoliang Cong, Yanfeng Zhang, Ge Yu, Weng-Fai Wong, and Bingsheng He. </br>
         
-        <a href="#">Efficient Graph Data Access for Out-of-Memory GPU Streaming Graph Processing </a> </br>
+        <a href="https://www.vldb.org/pvldb/vol18/p3854-wang.pdf">Efficient Graph Data Access for Out-of-Memory GPU Streaming Graph Processing </a> </br>
         
         <i> International Conference on Very Large Data Bases (VLDB 2025) </i>
+        <template class="bibtex">
+@article{wang2025gpu,
+  author = {Qiange Wang and Yongze Yan and Hongshi Tan and Cheng Chen and Cheng Zhao and Jiaming Tian and Jiaxin Jiang and Xiaoliang Cong and Yanfeng Zhang and Ge Yu and Weng-Fai Wong and Bingsheng He},
+  title = {{Efficient Graph Data Access for Out-of-Memory GPU Streaming Graph Processing}},
+  journal = {Proceedings of the VLDB Endowment},
+  year = {2025},
+  volume = {18},
+  number = {11},
+  pages = {3854--3867},
+  doi = {10.14778/3749646.3749659}
+}
+        </template>
     </li>
     <li> 
         Yudong Niu, Yuchen Li, <b>Jiaxin Jiang</b>, and Laks V.S. Lakshmanan. </br>
         
-        <a href="#">SANS: Efficient Densest Subgraph Discovery over Relational Graphs without Materialization. </a> </br>
+        <a href="https://doi.org/10.1145/3696410.3714603">SANS: Efficient Densest Subgraph Discovery over Relational Graphs without Materialization. </a> </br>
         
         <i> The Web Conference (WWW2025) </i>
+        <template class="bibtex">
+@inproceedings{niu2025sans,
+  author = {Yudong Niu and Yuchen Li and Jiaxin Jiang and Laks V. S. Lakshmanan},
+  title = {{SANS: Efficient Densest Subgraph Discovery over Relational Graphs without Materialization}},
+  booktitle = {Proceedings of the ACM on Web Conference 2025},
+  year = {2025},
+  pages = {4250--4263},
+  doi = {10.1145/3696410.3714603}
+}
+        </template>
     </li>
     <li> 
         Xuankun Liao, Qing Liu, <b>Jiaxin Jiang</b>, Byron Choi, Bingsheng He, and Jianliang Xu. </br>
         
-        <a href="#">Accelerating D-core Maintenance over Dynamic Directed Graphs. </a> </br>
+        <a href="https://doi.org/10.1109/ICDE65448.2025.00058">Accelerating D-core Maintenance over Dynamic Directed Graphs. </a> </br>
         
         <i> IEEE International Conference on Data Engineering. (ICDE 2025) </i>
-    </li>
-    <li> 
-        Yuhang Chen, Shixuan Sun, <b>Jiaxin Jiang</b>, Bingsheng He, and Yuchen Li. </br>
-        
-        <a href="#">BLITZ: A Flexible and Efficient Graph Mining System</a> </br>
-        
-        <i>Transactions on Knowledge and Data Engineering (TKDE 2025)</i>
+        <template class="bibtex">
+@inproceedings{liao2025maintenance,
+  author = {Xuankun Liao and Qing Liu and Jiaxin Jiang and Byron Choi and Bingsheng He and Jianliang Xu},
+  title = {{Accelerating D-Core Maintenance over Dynamic Directed Graphs}},
+  booktitle = {2025 IEEE 41st International Conference on Data Engineering (ICDE)},
+  year = {2025},
+  pages = {696--709},
+  doi = {10.1109/ICDE65448.2025.00058}
+}
+        </template>
     </li>
     <li> 
         Minxiao Chen, Haitao Yuan, Nan Jiang, Zhihan Zheng, Zhifeng Bao, Ao Zhou, <b>Jiaxin Jiang</b>, and Shangguang Wang. </br>
@@ -313,47 +552,127 @@
         <a href="https://doi.ieeecomputersociety.org/10.1109/TKDE.2025.3557864">S-MGHSTN: Towards An Effective Streaming Traffic Accident Risk Prediction Framework</a> </br>
         
         <i>Transactions on Knowledge and Data Engineering (TKDE 2025)</i>
+        <template class="bibtex">
+@article{chen2025smghstn,
+  author = {Minxiao Chen and Haitao Yuan and Nan Jiang and Zhihan Zheng and Zhifeng Bao and Ao Zhou and Jiaxin Jiang and Shangguang Wang},
+  title = {{S-MGHSTN: Towards An Effective Streaming Traffic Accident Risk Prediction Framework}},
+  journal = {IEEE Transactions on Knowledge and Data Engineering},
+  year = {2025},
+  volume = {37},
+  number = {7},
+  pages = {4285--4298},
+  doi = {10.1109/TKDE.2025.3557864}
+}
+        </template>
     </li>
     <li> 
         Yuhang Chen, <b>Jiaxin Jiang<sup>#</sup></b>, Shixuan Sun, Bingsheng He, and Min Chen. </br>
         
-        <a href="#">RUSH: Real-time Burst Subgraph Discovery in Dynamic Graphs </a> </br>
+        <a href="https://www.vldb.org/pvldb/vol17/p3657-chen.pdf">RUSH: Real-time Burst Subgraph Discovery in Dynamic Graphs </a> </br>
         
         <i> International Conference on Very Large Data Bases (VLDB 2024) </i>
-
+        <template class="bibtex">
+@article{chen2024rush,
+  author = {Yuhang Chen and Jiaxin Jiang and Shixuan Sun and Bingsheng He and Min Chen},
+  title = {{RUSH: Real-time Burst Subgraph Detection in Dynamic Graphs}},
+  journal = {Proceedings of the VLDB Endowment},
+  year = {2024},
+  volume = {17},
+  number = {11},
+  pages = {3657--3665},
+  doi = {10.14778/3681954.3682028}
+}
+        </template>
     </li>
     <li> 
         <b>Jiaxin Jiang</b>, Yuhang Chen, Bingsheng He, Min Chen, and Jia Chen. </br>
         
-        <a href="#">Spade+: A Generic Real-Time Fraud Detection Framework on Dynamic Graphs </a> </br>
+        <a href="https://doi.org/10.1109/TKDE.2024.3394155">Spade+: A Generic Real-Time Fraud Detection Framework on Dynamic Graphs </a> </br>
         
         <i> Transactions on Knowledge and Data Engineering (TKDE 2024) </i>
-
+        <template class="bibtex">
+@article{jiang2024spadeplus,
+  author = {Jiaxin Jiang and Yuhang Chen and Bingsheng He and Min Chen and Jia Chen},
+  title = {{Spade+: A Generic Real-Time Fraud Detection Framework on Dynamic Graphs}},
+  journal = {IEEE Transactions on Knowledge and Data Engineering},
+  year = {2024},
+  volume = {36},
+  number = {11},
+  pages = {7058--7073},
+  doi = {10.1109/TKDE.2024.3394155}
+}
+        </template>
     </li>
     <li> 
         <b>Jiaxin Jiang</b>, Zhen Zhang, Bingqiao Luo, Bingsheng He, Min Chen, Wei Yang Wang and Jia Chen. </br>
         
-        <a href="#">Spade: A Real-Time Fraud Detection Framework </a>  [<a href="spade_poster.pdf">Poster</a>]  </br>
+        <a href="https://www.vldb.org/pvldb/vol17/p4253-jiang.pdf">Spade: A Real-Time Fraud Detection Framework </a>  [<a href="spade_poster.pdf">Poster</a>]  </br>
         
         <i> International Conference on Very Large Data Bases (VLDB Demo 2024) </i>
-
+        <template class="bibtex">
+@article{jiang2024spade,
+  author = {Jiaxin Jiang and Zhen Zhang and Bingqiao Luo and Bingsheng He and Min Chen and Wei Yang Wang and Jia Chen},
+  title = {{Spade: A Real-Time Fraud Detection Framework}},
+  journal = {Proceedings of the VLDB Endowment},
+  year = {2024},
+  volume = {17},
+  number = {12},
+  pages = {4253--4256},
+  doi = {10.14778/3685800.3685848}
+}
+        </template>
     </li>
     <li>
         <b>Jiaxin Jiang</b>, Byron Choi, Xin Huang, Jianliang Xu, and Sourav S Bhowmick. </br>
-         <a href="">DKWS: A Distributed System for Keyword
+         <a href="https://doi.org/10.1109/ICDE60146.2024.00476">DKWS: A Distributed System for Keyword
             Search on Massive Graphs (Extended Abstract).</a> </br> 
             <i>IEEE International Conference on Data Engineering (ICDE 2024)</i>
+        <template class="bibtex">
+@inproceedings{jiang2024dkwsabstract,
+  author = {Jiaxin Jiang and Byron Choi and Xin Huang and Jianliang Xu and Sourav S. Bhowmick},
+  title = {{DKWS: A Distributed System for Keyword Search on Massive Graphs (Extended Abstract)}},
+  booktitle = {2024 IEEE 40th International Conference on Data Engineering (ICDE)},
+  year = {2024},
+  pages = {5689--5690},
+  doi = {10.1109/ICDE60146.2024.00476}
+}
+        </template>
     </li>
     <li>
         Siyuan Yao, Yuchen Li, Shixuan Sun, <b>Jiaxin Jiang</b>, Bingsheng He. </br>
-         <a href="">uBlade: Efficient Batch Processing for Uncertainty Graph Queries </a> </br> 
+         <a href="https://doi.org/10.1145/3654982">uBlade: Efficient Batch Processing for Uncertainty Graph Queries </a> </br>
             <i>ACM SIGMOD/PODS International Conference on Management of Data. (SIGMOD 2024)</i>
+        <template class="bibtex">
+@article{yao2024ublade,
+  author = {Siyuan Yao and Yuchen Li and Shixuan Sun and Jiaxin Jiang and Bingsheng He},
+  title = {{uBlade: Efficient Batch Processing for Uncertainty Graph Queries}},
+  journal = {Proceedings of the ACM on Management of Data},
+  year = {2024},
+  volume = {2},
+  number = {3},
+  articleno = {179},
+  pages = {1--24},
+  doi = {10.1145/3654982}
+}
+        </template>
     </li>
     <li>
         <b>Jiaxin Jiang</b>, Byron Choi, Xin Huang, Jianliang Xu, and Sourav S Bhowmick. </br>
-         <a href="">DKWS: A Distributed System for Keyword
+         <a href="https://doi.org/10.1109/TKDE.2023.3313726">DKWS: A Distributed System for Keyword
             Search on Massive Graphs</a> </br> 
-            <i>Transactions on Knowledge and Data Engineering (TKDE 2023)</i>
+            <i>Transactions on Knowledge and Data Engineering (TKDE 2024)</i>
+        <template class="bibtex">
+@article{jiang2024dkws,
+  author = {Jiaxin Jiang and Byron Choi and Xin Huang and Jianliang Xu and Sourav S. Bhowmick},
+  title = {{DKWS: A Distributed System for Keyword Search on Massive Graphs}},
+  journal = {IEEE Transactions on Knowledge and Data Engineering},
+  year = {2024},
+  volume = {36},
+  number = {5},
+  pages = {1935--1950},
+  doi = {10.1109/TKDE.2023.3313726}
+}
+        </template>
     </li>
     
     <li> 
@@ -362,15 +681,38 @@
         <a href="https://www.comp.nus.edu.sg/~hebs/pub/spade-2022.pdf">Spade: A Real-Time Fraud Detection Framework on Evolving Graphs </a> </br>
         
         <i> International Conference on Very Large Data Bases (VLDB 2023)</i>
-
+        <template class="bibtex">
+@article{jiang2022spade,
+  author = {Jiaxin Jiang and Yuan Li and Bingsheng He and Bryan Hooi and Jia Chen and Johan Kok Zhi Kang},
+  title = {{Spade: A Real-Time Fraud Detection Framework on Evolving Graphs}},
+  journal = {Proceedings of the VLDB Endowment},
+  year = {2022},
+  volume = {16},
+  number = {3},
+  pages = {461--469},
+  doi = {10.14778/3570690.3570696}
+}
+        </template>
     </li>
 
     <li> 
         Xuankun Liao, Qing Liu, <b>Jiaxin Jiang</b>, Xin Huang, Jianliang Xu, and Byron Choi.</br>
         
-        <a href="">Distributed D-core Decomposition over Large Directed Graphs.</a> </br>
+        <a href="https://www.vldb.org/pvldb/vol15/p1546-liao.pdf">Distributed D-core Decomposition over Large Directed Graphs.</a> </br>
         
         <i> International Conference on Very Large Data Bases (VLDB 2022)</i>
+        <template class="bibtex">
+@article{liao2022dcore,
+  author = {Xuankun Liao and Qing Liu and Jiaxin Jiang and Xin Huang and Jianliang Xu and Byron Choi},
+  title = {{Distributed D-core Decomposition over Large Directed Graphs}},
+  journal = {Proceedings of the VLDB Endowment},
+  year = {2022},
+  volume = {15},
+  number = {8},
+  pages = {1546--1558},
+  doi = {10.14778/3529337.3529340}
+}
+        </template>
     </li>
 
     <li>
@@ -378,20 +720,72 @@
      <a href="https://personal.ntu.edu.sg/assourav/papers/ICDE-21-Keyword.pdf">A Generic Ontology Framework for Indexing Keyword Search on Massive Graphs.
       (Extended Abstract).</a> </br> 
       IEEE International Conference on Data Engineering (ICDE 2021)
+        <template class="bibtex">
+@inproceedings{jiang2021ontologyabstract,
+  author = {Jiaxin Jiang and Byron Choi and Jianliang Xu and Sourav S. Bhowmick},
+  title = {{A Generic Ontology Framework for Indexing Keyword Search on Massive Graphs (Extended Abstract)}},
+  booktitle = {2021 IEEE 37th International Conference on Data Engineering (ICDE)},
+  year = {2021},
+  pages = {2338--2339},
+  doi = {10.1109/ICDE51399.2021.00255}
+}
+        </template>
     </li>
 
     <li>
         Lyu Xu, <b>Jiaxin Jiang</b>, Byron Choi, Jianliang Xu, and Sourav S Bhowmick. </br>
         <a href="https://www.comp.hkbu.edu.hk/~bchoi/Privacy%20Preserving%20Strong%20Simulation%20Queries%20on%20Large%20Graphs.pdf">Privacy Preserving Strong Simulation Queries on Large Graphs.</a> </br>
         IEEE International Conference on Data Engineering (ICDE 2021)
+        <template class="bibtex">
+@inproceedings{xu2021simulation,
+  author = {Lyu Xu and Jiaxin Jiang and Byron Choi and Jianliang Xu and Sourav S. Bhowmick},
+  title = {{Privacy Preserving Strong Simulation Queries on Large Graphs}},
+  booktitle = {2021 IEEE 37th International Conference on Data Engineering (ICDE)},
+  year = {2021},
+  pages = {1500--1511},
+  doi = {10.1109/ICDE51399.2021.00133}
+}
+        </template>
     </li>
 
     <li>
         Xuliang Zhu, Xin Huang, Byron Choi, <b>Jiaxin Jiang</b>, Zhaonian Zou, and Jianliang Xu. </br>
 
-        <a href="">Budget Constrained Interactive Search for Multiple Targets. </a> </br>
+        <a href="https://www.vldb.org/pvldb/vol14/p890-huang.pdf">Budget Constrained Interactive Search for Multiple Targets. </a> </br>
 
         <i> International Conference on Very Large Data Bases (VLDB 2021)</i>
+        <template class="bibtex">
+@article{zhu2021budget,
+  author = {Xuliang Zhu and Xin Huang and Byron Choi and Jiaxin Jiang and Zhaonian Zou and Jianliang Xu},
+  title = {{Budget Constrained Interactive Search for Multiple Targets}},
+  journal = {Proceedings of the VLDB Endowment},
+  year = {2021},
+  volume = {14},
+  number = {6},
+  pages = {890--902},
+  doi = {10.14778/3447689.3447694}
+}
+        </template>
+    </li>
+
+    <li>
+        <b>Jiaxin Jiang</b>, Byron Choi, Jianliang Xu, and Sourav S Bhowmick. </br>
+
+        <a href="https://doi.org/10.1109/TKDE.2019.2956535">A Generic Ontology Framework for Indexing Keyword Search on Massive Graphs.</a>  </br>
+
+        <i> Transactions on Knowledge and Data Engineering (TKDE 2021)</i>
+        <template class="bibtex">
+@article{jiang2021ontology,
+  author = {Jiaxin Jiang and Byron Choi and Jianliang Xu and Sourav S. Bhowmick},
+  title = {{A Generic Ontology Framework for Indexing Keyword Search on Massive Graphs}},
+  journal = {IEEE Transactions on Knowledge and Data Engineering},
+  year = {2021},
+  volume = {33},
+  number = {6},
+  pages = {2322--2336},
+  doi = {10.1109/TKDE.2019.2956535}
+}
+        </template>
     </li>
 
     <li> 
@@ -400,60 +794,112 @@ Xu. </br>
         <a href="https://personal.ntu.edu.sg/assourav/papers/ICDE-20-PPKWS.pdf">PPKWS: An Efficient Framework for Keyword Search on Public-Private Networks.</a> </br>
         
         <i>IEEE International Conference on Data Engineering (ICDE 2020) </i>
-    </li>
-
-    <li>
-        <b>Jiaxin Jiang</b>, Byron Choi, Jianliang Xu, and Sourav S Bhowmick. </br>
-        
-        <a href="">A Generic Ontology Framework for Indexing Keyword Search on Massive Graphs.</a>  </br>
-        
-        <i> Transactions on Knowledge and Data Engineering (TKDE 2019)</i>
-
+        <template class="bibtex">
+@inproceedings{jiang2020ppkws,
+  author = {Jiaxin Jiang and Xin Huang and Byron Choi and Jianliang Xu and Sourav S. Bhowmick and Lyu Xu},
+  title = {{PPKWS: An Efficient Framework for Keyword Search on Public-Private Networks}},
+  booktitle = {2020 IEEE 36th International Conference on Data Engineering (ICDE)},
+  year = {2020},
+  pages = {457--468},
+  doi = {10.1109/ICDE48307.2020.00046}
+}
+        </template>
     </li>
 
     <li>
         Xin Huang, <b>Jiaxin Jiang</b>, Byron Choi, Jianliang Xu, Zhiwei Zhang, and Yunya Song. </br>
 
-        <a href="">PP-DBLP: real-world datasets of public-private collaboration networks on DBLP. </a> </br> 
+        <a href="https://doi.org/10.1109/ICDMW.2018.00142">PP-DBLP: Modeling and Generating Attributed Public-Private Networks with DBLP.</a> </br>
         
-        <i> IEEE International Conference on Data Mining. (ICDM 2018) </i>
+        <i> IEEE International Conference on Data Mining Workshops (ICDMW 2018) </i>
+        <template class="bibtex">
+@inproceedings{huang2018ppdblp,
+  author = {Xin Huang and Jiaxin Jiang and Byron Choi and Jianliang Xu and Zhiwei Zhang and Yunya Song},
+  title = {{PP-DBLP: Modeling and Generating Attributed Public-Private Networks with DBLP}},
+  booktitle = {2018 IEEE International Conference on Data Mining Workshops (ICDMW)},
+  year = {2018},
+  pages = {986--989},
+  doi = {10.1109/ICDMW.2018.00142}
+}
+        </template>
     </li>
 
     <li>
-        Wenfei Fan, Yinghui Wu, Jingbo Xu, Wenyuan Yu, <b>Jiaxin Jiang</b>, Zeyu Zheng, Bohan
+        Wenfei Fan, Jingbo Xu, Yinghui Wu, Wenyuan Yu, <b>Jiaxin Jiang</b>, Zeyu Zheng, Bohan
 Zhang, Yang Cao, and Chao Tian. <br>
         
-    <a href="">Parallelizing Sequential Graph Computations.</a> <br>
+    <a href="https://doi.org/10.1145/3035918.3035942">Parallelizing Sequential Graph Computations.</a> <br>
     
     <i>ACM SIGMOD/PODS International Conference on Management of Data. (SIGMOD 2017)</i>
-
+        <template class="bibtex">
+@inproceedings{fan2017parallelizing,
+  author = {Wenfei Fan and Jingbo Xu and Yinghui Wu and Wenyuan Yu and Jiaxin Jiang and Zeyu Zheng and Bohan Zhang and Yang Cao and Chao Tian},
+  title = {{Parallelizing Sequential Graph Computations}},
+  booktitle = {Proceedings of the 2017 ACM International Conference on Management of Data},
+  year = {2017},
+  pages = {495--510},
+  doi = {10.1145/3035918.3035942}
+}
+        </template>
     </li>
 
     <li>
         Wenfei Fan, Jingbo Xu, Yinghui Wu, Wenyuan Yu, and <b>Jiaxin Jiang</b>. <br>
         
-        <a href="">GRAPE: Parallelizing Sequential Graph Computations.</a> <br>
+        <a href="https://www.vldb.org/pvldb/vol10/p1889-fan.pdf">GRAPE: Parallelizing Sequential Graph Computations.</a> <br>
         
         <i> International Conference on Very Large Data Bases (VLDB Demo 2017)</i>
-
+        <template class="bibtex">
+@article{fan2017grape,
+  author = {Wenfei Fan and Jingbo Xu and Yinghui Wu and Wenyuan Yu and Jiaxin Jiang},
+  title = {{GRAPE: Parallelizing Sequential Graph Computations}},
+  journal = {Proceedings of the VLDB Endowment},
+  year = {2017},
+  volume = {10},
+  number = {12},
+  pages = {1889--1892},
+  doi = {10.14778/3137765.3137801}
+}
+        </template>
     </li>
 
     <li>
     Wenfei Fan, Yang Cao, Jingbo Xu, Wenyuan Yu, Yinghui Wu, Chao Tian, <b>Jiaxin Jiang</b>,
 and Bohan Zhang. <br>
 
-    <a href="">From Think Parallel to Think Sequential. </a><br>
+    <a href="https://doi.org/10.1145/3277006.3277011">From Think Parallel to Think Sequential. </a><br>
     
     <i>SIGMOD Record, 2018.</i>
-
+        <template class="bibtex">
+@article{fan2018sequential,
+  author = {Wenfei Fan and Yang Cao and Jingbo Xu and Wenyuan Yu and Yinghui Wu and Chao Tian and Jiaxin Jiang and Bohan Zhang},
+  title = {{From Think Parallel to Think Sequential}},
+  journal = {ACM SIGMOD Record},
+  year = {2018},
+  volume = {47},
+  number = {1},
+  pages = {15--22},
+  doi = {10.1145/3277006.3277011}
+}
+        </template>
     </li>
 
     <li>
         <b>Jiaxin Jiang</b>, Peipei Yi, Byron Choi, Zhiwei Zhang, and Xiaohui Yu. <br>
          
-        <a href="">Privacy-Preserving Reachability Query Services for Massive Networks.</a> <br>
+        <a href="https://doi.org/10.1145/2983323.2983799">Privacy-Preserving Reachability Query Services for Massive Networks.</a> <br>
         
-        <i> The Conference on Information and Knowledge Management. (CIKM 2016)</i> 
+        <i> The Conference on Information and Knowledge Management. (CIKM 2016)</i>
+        <template class="bibtex">
+@inproceedings{jiang2016reachability,
+  author = {Jiaxin Jiang and Peipei Yi and Byron Choi and Zhiwei Zhang and Xiaohui Yu},
+  title = {{Privacy-Preserving Reachability Query Services for Massive Networks}},
+  booktitle = {Proceedings of the 25th ACM International Conference on Information and Knowledge Management},
+  year = {2016},
+  pages = {145--154},
+  doi = {10.1145/2983323.2983799}
+}
+        </template>
     </li>
 
 
@@ -553,18 +999,12 @@ and Bohan Zhang. <br>
     </div>
 </div>
 
-<!-- BibTeX modal -->
-<div id="bibtexModal" class="modal">
-    <div class="modal-content">
-        <span class="close close-bibtex">&times;</span>
-        <h3>BibTeX</h3>
-        <pre><code id="bibtexContent" class="language-bibtex">@article{placeholder,
-  title={...}
-}</code></pre>
-        <button id="copyBibtexBtn">Copy</button>
-    </div>
-    
-</div>
+<dialog id="bibtexModal" aria-labelledby="bibtexTitle">
+    <button type="button" class="close" aria-label="Close">&times;</button>
+    <h3 id="bibtexTitle">BibTeX</h3>
+    <pre><code id="bibtexContent"></code></pre>
+    <button type="button" id="copyBibtexBtn" aria-live="polite" autofocus>Copy</button>
+</dialog>
 
 <script>
     // Get the modal
@@ -592,169 +1032,50 @@ and Bohan Zhang. <br>
 </script>
 
 <script>
-    // BibTeX modal logic
+    // Each publication keeps its verified citation in a non-rendered template.
     (function() {
-        var bibtexModal = document.getElementById('bibtexModal');
-        var bibtexContent = document.getElementById('bibtexContent');
-        var copyBtn = document.getElementById('copyBibtexBtn');
-        var closeBibtexBtn = document.querySelector('.close-bibtex');
+        const dialog = document.getElementById('bibtexModal');
+        const content = document.getElementById('bibtexContent');
+        const copy = document.getElementById('copyBibtexBtn');
 
-        function normalizeWhitespace(text) {
-            return (text || '')
-                .replace(/\s+/g, ' ')
-                .replace(/\s+\./g, '.')
-                .trim();
-        }
-
-        function extractAuthors(li) {
-            var html = li.innerHTML;
-            var firstBrIndex = html.indexOf('</br>');
-            var authorsPart = firstBrIndex >= 0 ? html.substring(0, firstBrIndex) : html;
-            var tmp = document.createElement('div');
-            tmp.innerHTML = authorsPart;
-            var text = normalizeWhitespace(tmp.textContent || tmp.innerText);
-            // Remove trailing comma if any
-            text = text.replace(/\s*,\s*$/, '');
-            // Remove consecutive spaces around commas
-            text = text.replace(/\s*,\s*/g, ', ');
-            // Remove markers like # in superscripts
-            text = text.replace(/\s*#\s*/g, '');
-            return text;
-        }
-
-        function extractTitle(li) {
-            var a = li.querySelector('a');
-            if (!a) return '';
-            var t = normalizeWhitespace(a.textContent || '');
-            // Remove trailing punctuation
-            t = t.replace(/[\s\.]$/, '');
-            return t;
-        }
-
-        function extractVenueAndYear(li) {
-            var iTag = li.querySelector('i');
-            var text = normalizeWhitespace(iTag ? iTag.textContent : '');
-            var yearMatch = text.match(/(19|20)\d{2}/);
-            var year = yearMatch ? yearMatch[0] : '';
-            var venue = text
-                .replace(/\(.*?\)/g, '') // remove parentheses content like (SIGMOD 2025)
-                .replace(/\s+/g, ' ')
-                .trim();
-            return { venue: venue, year: year };
-        }
-
-        function guessEntryType(venue) {
-            var v = (venue || '').toLowerCase();
-            if (v.includes('transactions') || v.includes('journal')) return 'article';
-            return 'inproceedings';
-        }
-
-        function makeBibKey(authors, year, title) {
-            var lastName = 'key';
-            if (authors) {
-                var firstAuthor = authors.split(',')[0] || '';
-                var parts = firstAuthor.trim().split(/\s+/);
-                lastName = parts[parts.length - 1] || 'key';
-                lastName = lastName.replace(/[^A-Za-z]/g, '');
-            }
-            var shortTitle = (title || '')
-                .toLowerCase()
-                .replace(/[^a-z0-9\s]/g, '')
-                .split(/\s+/)
-                .slice(0, 3)
-                .join('');
-            return [lastName || 'key', year || 'yyyy', shortTitle || 'work'].join('');
-        }
-
-        function formatAuthorsForBib(authors) {
-            // Convert "A, B, C and D" into "A and B and C and D" if needed
-            var list = authors
-                .replace(/\sand\s/gi, ', ')
-                .split(',')
-                .map(function(s) { return s.trim(); })
-                .filter(Boolean);
-            return list.join(' and ');
-        }
-
-        function generateBibtexFromLi(li) {
-            var authors = extractAuthors(li);
-            var title = extractTitle(li);
-            var vy = extractVenueAndYear(li);
-            var entryType = guessEntryType(vy.venue);
-            var key = makeBibKey(authors, vy.year, title);
-            var bibAuthors = formatAuthorsForBib(authors);
-
-            if (entryType === 'article') {
-                return (
-                    '@article{' + key + ',\n' +
-                    '  author = {' + bibAuthors + '},\n' +
-                    '  title = {' + title + '},\n' +
-                    '  journal = {' + vy.venue + '},\n' +
-                    (vy.year ? '  year = {' + vy.year + '},\n' : '') +
-                    '}'
-                );
-            } else {
-                return (
-                    '@inproceedings{' + key + ',\n' +
-                    '  author = {' + bibAuthors + '},\n' +
-                    '  title = {' + title + '},\n' +
-                    '  booktitle = {' + vy.venue + '},\n' +
-                    (vy.year ? '  year = {' + vy.year + '},\n' : '') +
-                    '}'
-                );
-            }
-        }
-
-        function showBibtex(bib) {
-            bibtexContent.textContent = bib;
-            // Re-highlight the code after updating content
-            if (window.Prism) {
-                Prism.highlightElement(bibtexContent);
-            }
-            bibtexModal.style.display = 'block';
-        }
-
-        // Wire clicks on publication titles
-        var titleLinks = document.querySelectorAll('.publication-list li a');
-        titleLinks.forEach(function(a) {
-            a.addEventListener('click', function(e) {
-                e.preventDefault();
-                var li = a.closest('li');
-                if (!li) return;
-                var bib = generateBibtexFromLi(li);
-                showBibtex(bib);
+        document.querySelectorAll('.publication-list template.bibtex').forEach(template => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'bibtex-button';
+            button.textContent = '[BibTeX]';
+            button.setAttribute('aria-haspopup', 'dialog');
+            const title = template.closest('li').querySelector('a').textContent.trim();
+            button.setAttribute('aria-label', 'BibTeX for ' + title);
+            button.addEventListener('click', () => {
+                content.textContent = template.content.textContent.trim();
+                copy.textContent = 'Copy';
+                dialog.showModal();
             });
+            template.after(button);
         });
 
-        // Copy button
-        copyBtn.addEventListener('click', function() {
-            var text = bibtexContent.textContent || '';
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text);
-            } else {
-                var ta = document.createElement('textarea');
-                ta.value = text;
-                document.body.appendChild(ta);
-                ta.select();
-                try { document.execCommand('copy'); } catch (e) {}
-                document.body.removeChild(ta);
-            }
+        dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+            if (event.target !== dialog) return;
+            const rect = dialog.getBoundingClientRect();
+            if (event.clientX < rect.left || event.clientX > rect.right ||
+                event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
         });
 
-        // Close button and outside click
-        closeBibtexBtn.addEventListener('click', function() {
-            bibtexModal.style.display = 'none';
-        });
-        window.addEventListener('click', function(event) {
-            if (event.target === bibtexModal) {
-                bibtexModal.style.display = 'none';
+        copy.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(content.textContent);
+                copy.textContent = 'Copied';
+            } catch {
+                const range = document.createRange();
+                range.selectNodeContents(content);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+                copy.textContent = 'Selected — copy manually';
             }
         });
     })();
 </script>
-
-<!-- Prism.js for syntax highlighting -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
 
 </body></html>
