@@ -5,19 +5,21 @@
 <title>Jiaxin Jiang's Homepage @ Zhejiang University</title>
 
 <style>
-    .wechat-container {
+    .wechat-link {
         position: relative;
         display: inline-block;
-        cursor: pointer;
+        color: inherit;
     }
-    
+
     .wechat-qr {
         display: none;
         position: absolute;
-        bottom: 100%;
+        bottom: calc(100% + 10px);
         left: 50%;
         transform: translateX(-50%);
-        margin-bottom: 10px;  /* 二维码和文字之间的间距 */
+        width: 164px;
+        height: auto;
+        pointer-events: none;
         padding: 10px;
         background: white;
         border: 1px solid #ddd;
@@ -25,53 +27,52 @@
         box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         z-index: 1000;
     }
-    
-    .wechat-qr img {
-        width: 102.9px;  /* 调整这个值以匹配您的二维码实际大小 */
-        height: 141.0px;  /* 调整这个值以匹配您的二维码实际大小 */
-        display: block;
-    }
-    
-    .wechat-container:hover .wechat-qr {
-        display: block;
+
+    @media (hover: hover) and (pointer: fine) {
+        .wechat-link:hover .wechat-qr { display: block; }
     }
 
-    /* Modal styles */
-    .modal {
-        display: none;
-        position: fixed;
-        z-index: 1000;
-        left: 0;
-        top: 0;
+    @media (pointer: coarse) {
+        .wechat-link {
+            padding: 1em 1.5em 1.5em 0.4em;
+            margin: -1em -1.5em -1.5em -0.4em;
+        }
+    }
+
+    #wechatModal {
+        width: min(22em, 90vw, 62vh);
+        width: min(22em, 90vw, 62dvh);
+        padding: 0 0.75em 0.75em;
+    }
+
+    #wechatModal img {
+        display: block;
         width: 100%;
-        height: 100%;
-        background-color: rgba(0,0,0,0.5);
+        height: auto;
     }
 
-    .modal-content {
-        background-color: #fefefe;
-        margin: 15% auto;
-        padding: 20px;
-        border: 1px solid #888;
-        width: 300px;
-        border-radius: 8px;
-        position: relative;
-        text-align: center;
+    #wechatModal h3 {
+        margin: 0;
+        padding: 0;
+        line-height: 2.5;
     }
 
-    .modal-content img {
-        width: 200px;
-        height: 200px;
-        object-fit: contain;
-        margin: 10px auto;
-        display: block;
+    #wechatModal .close {
+        top: 0;
+        right: 0;
+        width: 1.65em;
+        height: 1.65em;
+        padding: 0;
+        font-size: 1.65em;
     }
 
     .close {
         position: absolute;
         right: 10px;
         top: 5px;
-        color: #aaa;
+        border: 0;
+        background: none;
+        color: #666;
         font-size: 28px;
         font-weight: bold;
         cursor: pointer;
@@ -79,10 +80,6 @@
 
     .close:hover {
         color: black;
-    }
-
-    .wechat-link {
-        cursor: pointer;
     }
 
     /* 添加论文列表计数器样式 */
@@ -138,20 +135,23 @@
 
     .bibtex-button:hover { text-decoration: underline; }
 
-    #bibtexModal {
+    dialog {
         box-sizing: border-box;
-        width: min(42rem, 94vw);
-        max-height: 90vh;
-        padding: 20px;
         border: 1px solid #888;
         border-radius: 8px;
         text-align: center;
         color: inherit;
     }
 
-    #bibtexModal::backdrop { background: rgba(0,0,0,0.5); }
+    dialog::backdrop { background: rgba(0,0,0,0.5); }
+
+    #bibtexModal {
+        width: min(42rem, 94vw);
+        max-height: 90vh;
+        padding: 20px;
+    }
+
     #bibtexModal h3 { margin: 0; }
-    #bibtexModal .close { background: none; border: 0; color: #666; }
     #bibtexModal code { font: inherit; }
 
     #bibtexModal pre {
@@ -172,6 +172,7 @@
     }
 
     @media (pointer: coarse) and (orientation: portrait) {
+        #wechatModal { font-size: clamp(16px, 4vw, 40px); }
         #bibtexModal {
             width: 94vw;
             padding: 3vw;
@@ -206,7 +207,8 @@
                  <a href="jiangjiaxin_cv_en.pdf"><i class="fas fa-file-alt"></i> CV</a> &bull; 
 <a href="https://scholar.google.com.sg/citations?user=IJxaU-4AAAAJ&hl=zh-CN"><i class="ai ai-google-scholar"></i> Google Scholar</a> &bull; 
 <a href="https://dblp.org/pid/90/8494"><i class="ai ai-dblp"></i> DBLP</a> &bull; 
-<a href="https://orcid.org/0000-0001-8748-3225"><img alt="ORCID logo" src="https://info.orcid.org/wp-content/uploads/2019/11/orcid_16x16.png" width="16" height="16" />ORCID</a>  &bull; <a href="https://www.linkedin.com/in/jiaxin-jiang-a084b8258/?originalSubdomain=sg"><i class="fab fa-linkedin"></i>LinkedIn</a> &bull; <span class="wechat-container"><i class="fab fa-weixin"></i> WeChat<div class="wechat-qr"><img src="QR.JPG" alt="WeChat QR Code"></div></span>
+<a href="https://orcid.org/0000-0001-8748-3225"><img alt="ORCID logo" src="https://info.orcid.org/wp-content/uploads/2019/11/orcid_16x16.png" width="16" height="16" />ORCID</a>  &bull; <a href="https://www.linkedin.com/in/jiaxin-jiang-a084b8258/?originalSubdomain=sg"><i class="fab fa-linkedin"></i>LinkedIn</a> &bull;
+<a class="wechat-link" href="QR.JPG" aria-haspopup="dialog" aria-controls="wechatModal"><i class="fab fa-weixin" aria-hidden="true"></i> WeChat<img class="wechat-qr" src="QR.JPG" alt=""></a>
             </td>
             <td>
                 <img src="./jjx.jpeg" border="0" width="150">
@@ -931,7 +933,8 @@ and Bohan Zhang. <br>
         <ul>
             <li>Reviewer:</li>
             <ul>
-                <li>2027: VLDB, ICDE, WWW, ICPP, CIKM</li>
+                <li>2028: VLDB</li>
+                <li>2027: VLDB, ICDE, WWW, ICPP, CIKM, PAKDD, KDD</li>
                 <li>2026: KDD, WWW, SIGMOD Demo, VLDB Demo, IJCAI, ECAI, CIKM, PAKDD, ICSS</li>
                 <li>2025: KDD, VLDB Demo, IJCAI, CIKM, SIGMM, ECAI, PAKDD</li>
                 <li>2024: VLDB, ICDE, IJCAI, CIKM, ECAI, PAKDD, ADMA</li>
@@ -990,14 +993,11 @@ and Bohan Zhang. <br>
     </div>
 </div>
 
-<!-- Add the modal HTML at the end of the body -->
-<div id="wechatModal" class="modal">
-    <div class="modal-content">
-        <span class="close">&times;</span>
-        <h3>WeChat QR Code</h3>
-        <img src="qr.jpg" alt="WeChat QR Code">
-    </div>
-</div>
+<dialog id="wechatModal" aria-labelledby="wechatTitle">
+    <button type="button" class="close" aria-label="Close" autofocus>&times;</button>
+    <h3 id="wechatTitle">WeChat QR Code</h3>
+    <img src="QR.JPG" width="1029" height="1410" alt="Jiaxin Jiang's WeChat QR code">
+</dialog>
 
 <dialog id="bibtexModal" aria-labelledby="bibtexTitle">
     <button type="button" class="close" aria-label="Close">&times;</button>
@@ -1007,28 +1007,24 @@ and Bohan Zhang. <br>
 </dialog>
 
 <script>
-    // Get the modal
-    var modal = document.getElementById("wechatModal");
-
-    // Get the <span> element that closes the modal
-    var span = document.getElementsByClassName("close")[0];
-
-    // When the user clicks on the WeChat link, open the modal 
-    document.querySelector(".wechat-link").onclick = function() {
-        modal.style.display = "block";
+    const wechatModal = document.getElementById('wechatModal');
+    if (typeof wechatModal.showModal === 'function') {
+        document.querySelector('.wechat-link').addEventListener('click', event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            wechatModal.showModal();
+        });
     }
 
-    // When the user clicks on <span> (x), close the modal
-    span.onclick = function() {
-        modal.style.display = "none";
-    }
-
-    // When the user clicks anywhere outside of the modal, close it
-    window.onclick = function(event) {
-        if (event.target == modal) {
-            modal.style.display = "none";
-        }
-    }
+    document.querySelectorAll('dialog').forEach(dialog => {
+        dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+            if (event.target !== dialog) return;
+            const rect = dialog.getBoundingClientRect();
+            if (event.clientX < rect.left || event.clientX > rect.right ||
+                event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+        });
+    });
 </script>
 
 <script>
@@ -1052,14 +1048,6 @@ and Bohan Zhang. <br>
                 dialog.showModal();
             });
             template.after(button);
-        });
-
-        dialog.querySelector('.close').addEventListener('click', () => dialog.close());
-        dialog.addEventListener('click', event => {
-            if (event.target !== dialog) return;
-            const rect = dialog.getBoundingClientRect();
-            if (event.clientX < rect.left || event.clientX > rect.right ||
-                event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
         });
 
         copy.addEventListener('click', async () => {
